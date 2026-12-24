@@ -86,6 +86,13 @@ public class MainActivity extends Activity {
         }
     };
 
+    private final TouchGuard touch = new TouchGuard(() -> TouchSetting.now(this));
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        return touch.dispatch(getWindow(), e, super::dispatchTouchEvent);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -163,6 +170,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        LauncherTouch.follow(this);
         // Self-healing: alarms are lost e.g. after a force-stop. Only arms what is
         // missing, so a pending (possibly late, inexact) alarm keeps its time.
         Scheduler.ensureArmed(this);
@@ -217,6 +225,7 @@ public class MainActivity extends Activity {
         if (shownRinging) {
             Button stop = filled(getString(R.string.ringing_banner) + "\n"
                     + getString(R.string.turn_off), R.color.stop_red, 34, 140);
+            TouchGuard.rule(stop, Touch.Rule.ALWAYS); // an alarm can always be turned off with a tap
             stop.setOnClickListener(v -> { RingService.stop(this); rebuild(); });
             root.addView(stop, spaced());
         }
@@ -725,7 +734,7 @@ public class MainActivity extends Activity {
 
     private Dialog bigDialog(String title, String message, View body, String okLabel,
                              int okColorRes, View.OnClickListener onOk, boolean withCancel) {
-        Dialog d = new Dialog(this);
+        Dialog d = new TouchDialog(this);
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -754,6 +763,8 @@ public class MainActivity extends Activity {
             blp.gravity = Gravity.CENTER_HORIZONTAL;
             blp.topMargin = title == null && message == null ? 0 : dp(16);
             if (!(body instanceof TimePicker)) blp.width = LinearLayout.LayoutParams.MATCH_PARENT;
+            // Typing a PIN needs no hold; the time picker is no typing.
+            if (!(body instanceof TimePicker)) TouchGuard.rule(box, Touch.Rule.SLIDE_ONLY);
             box.addView(body, blp);
         }
         Button ok = filled(okLabel, okColorRes, 24, 72);

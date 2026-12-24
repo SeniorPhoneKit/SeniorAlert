@@ -13,10 +13,12 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.PowerManager;
+import android.os.SystemClock;
 import android.text.format.DateFormat;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -39,11 +41,17 @@ import java.util.Date;
  */
 public final class RingActivity extends Activity {
     private static final long COME_BACK_MS = 1000L;
+    /** Touches this soon after the screen appeared were not meant for it. */
+    private static final long SETTLE_MS = 700L;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private TextView clock;
     /** Alarm id to start ringing for, from ringViaScreen's notification; 0 if none. */
     private int startId;
+    /** When the screen came to the front (uptime), for SETTLE_MS. */
+    private long shownAt;
+    private boolean awaitingFocus;
+    private boolean ignoring;
 
     private final Runnable comeBack = () -> {
         if (!RingService.isRinging()) return;
@@ -167,6 +175,8 @@ public final class RingActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        shownAt = SystemClock.uptimeMillis();
+        awaitingFocus = true;
         handler.removeCallbacks(comeBack);
         if (startId != 0) {
             // In front now, so Android allows the foreground-service start.
@@ -181,6 +191,30 @@ public final class RingActivity extends Activity {
         handler.removeCallbacks(tick);
         if (clock != null) tick.run(); // also finishes if ringing ended meanwhile
         else finish();
+    }
+
+    /** The first focus after a resume is when the screen is really there; drawing it may take a moment. */
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && awaitingFocus) {
+            awaitingFocus = false;
+            shownAt = SystemClock.uptimeMillis();
+        }
+    }
+
+    /**
+     * The button fills the screen, so a hand picking the phone up would turn the
+     * alarm off unnoticed: a touch that starts in the first moment does nothing.
+     * After that any normal tap counts; the helper's touch setting (Touch) does
+     * not apply here. The volume keys and screen readers work at once.
+     */
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent e) {
+        if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            ignoring = e.getEventTime() - shownAt < SETTLE_MS;
+        }
+        return ignoring || super.dispatchTouchEvent(e);
     }
 
     @Override
