@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what the senior sees. The helper's texts are left out on purpose and appear in English. -->
+<resources>
+    <string name="app_name">Sveglia</string>
+    <string name="title_alarms">Sveglie</string>
+    <string name="no_alarms">Ancora nessuna sveglia.</string>
+    <string name="state_on">SÌ</string>
+    <string name="state_off">NO</string>
+    <string name="add_alarm">Aggiungi sveglia</string>
+    <string name="alarms_full">L\'app non può contenere altre sveglie (massimo %1$d). Per aggiungerne una, elimini una sveglia che non Le serve più.</string>
+    <string name="change_time">Cambia ora</string>
+    <string name="delete">Elimina</string>
+    <string name="lock">Blocca</string>
+    <string name="back">Indietro</string>
+    <string name="unlock">Tenga premuto per sbloccare</string>
+    <string name="ringing_banner">La sveglia sta suonando</string>
+    <string name="delete_confirm">Eliminare la sveglia delle %1$s?</string>
+    <string name="yes_delete">Elimina</string>
+    <string name="cancel">Annulla</string>
+    <string name="ok">OK</string>
+    <string name="pin_hint">PIN</string>
+    <string name="unlock_title">Sblocca</string>
+    <string name="unlock_message">Inserisca il PIN.</string>
+    <string name="pin_wrong">PIN errato.</string>
+    <string name="turn_off">Spegni</string>
+    <string name="channel_alarm">Sveglia</string>
+    <string name="notif_ringing">Sveglia</string>
+    <string name="notif_tap">Tocchi per spegnere</string>
+    <string name="notif_tap_open">Tocchi per aprire</string>
+    <string name="widget_today">Oggi</string>
+    <string name="widget_tomorrow">Domani</string>
+    <string name="widget_none">Nessuna sveglia</string>
+    <string name="widget_next">Prossima sveglia %1$s, %2$s</string>
+    <plurals name="widget_more">
+        <item quantity="one">+%d altra sveglia – tocchi per vederle tutte</item>
+        <item quantity="many">+%d altre sveglie – tocchi per vederle tutte</item>
+        <item quantity="other">+%d altre sveglie – tocchi per vederle tutte</item>
+    </plurals>
+</resources>

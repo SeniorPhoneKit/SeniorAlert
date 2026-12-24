@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what the senior sees. The helper's texts are left out on purpose and appear in English. -->
+<resources>
+    <string name="app_name">Wekker</string>
+    <string name="title_alarms">Wekkers</string>
+    <string name="no_alarms">Nog geen wekkers.</string>
+    <string name="state_on">AAN</string>
+    <string name="state_off">UIT</string>
+    <string name="add_alarm">Wekker toevoegen</string>
+    <string name="alarms_full">Meer wekkers zijn niet mogelijk (maximaal %1$d). Verwijder een wekker die u niet meer nodig hebt om een nieuwe toe te voegen.</string>
+    <string name="change_time">Tijd wijzigen</string>
+    <string name="delete">Verwijderen</string>
+    <string name="lock">Vergrendelen</string>
+    <string name="back">Terug</string>
+    <string name="unlock">Houd ingedrukt om te ontgrendelen</string>
+    <string name="ringing_banner">De wekker gaat</string>
+    <string name="delete_confirm">De wekker van %1$s verwijderen?</string>
+    <string name="yes_delete">Verwijderen</string>
+    <string name="cancel">Annuleren</string>
+    <string name="ok">OK</string>
+    <string name="pin_hint">Pincode</string>
+    <string name="unlock_title">Ontgrendelen</string>
+    <string name="unlock_message">Voer de pincode in.</string>
+    <string name="pin_wrong">Verkeerde pincode.</string>
+    <string name="turn_off">Uitzetten</string>
+    <string name="channel_alarm">Wekker</string>
+    <string name="notif_ringing">Wekker</string>
+    <string name="notif_tap">Tik om uit te zetten</string>
+    <string name="notif_tap_open">Tik om te openen</string>
+    <string name="widget_today">Vandaag</string>
+    <string name="widget_tomorrow">Morgen</string>
+    <string name="widget_none">Geen wekker</string>
+    <string name="widget_next">Volgende wekker %1$s, %2$s</string>
+    <plurals name="widget_more">
+        <item quantity="one">+%d andere wekker – tik om alles te zien</item>
+        <item quantity="other">+%d andere wekkers – tik om alles te zien</item>
+    </plurals>
+</resources>

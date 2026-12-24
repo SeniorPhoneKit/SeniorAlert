@@ -260,3 +260,11 @@ a hash and only guards against accidents, not attackers. `allowBackup` is off.
 - No labels, no weekday selection: every alarm is one time, ringing once at its next occurrence. No repeating alarms.
 - No dependencies: no AndroidX, Kotlin or libraries; fewer things to break and to update.
 - PIN recovery is the fixed reset PIN `Pin.RESET` (506614); it is public, since the lock is a guard rail, not security.
+
+## Languages
+
+`values` (English) and `values-de` are complete. `values-fr`, `-it`, `-pt-rPT`,
+`-es` and `-nl` hold only what the senior sees; Android shows the helper's texts
+in English there. Lint cannot tell a left-out text from a forgotten one, so its
+`MissingTranslation` check is off and `TranslationsTest` checks that German is
+complete, that the five others hold the same texts, and that placeholders match.

@@ -7,7 +7,8 @@ the app. After that the only thing anyone can do is switch an alarm ON or OFF.
 When an alarm rings, the screen shows one huge **Turn off** button, nothing
 else.
 
-English and German. The app follows the phone's language.
+English and German. What the senior sees is also in French, Italian,
+Portuguese, Spanish and Dutch. The app follows the phone's language.
 
 [Deutsch weiter unten](#senioralert-deutsch)
 
@@ -185,7 +186,8 @@ die App. Danach kann man nur noch Wecker AN- oder AUSschalten. Wenn ein Wecker
 klingelt, zeigt der Bildschirm einen riesigen Knopf **Ausschalten**, sonst
 nichts.
 
-Deutsch und Englisch. Die App folgt der Sprache des Telefons.
+Deutsch und Englisch. Was die Seniorin oder der Senior sieht, gibt es auch auf
+Französisch, Italienisch, Portugiesisch, Spanisch und Niederländisch. Die App folgt der Sprache des Telefons.
 
 ## Was die App kann
 

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what the senior sees. The helper's texts are left out on purpose and appear in English. -->
+<resources>
+    <string name="app_name">Alarma</string>
+    <string name="title_alarms">Alarmas</string>
+    <string name="no_alarms">Todavía no hay alarmas.</string>
+    <string name="state_on">SÍ</string>
+    <string name="state_off">NO</string>
+    <string name="add_alarm">Añadir alarma</string>
+    <string name="alarms_full">La aplicación no admite más alarmas (máximo %1$d). Para añadir una nueva, elimine una alarma que ya no necesite.</string>
+    <string name="change_time">Cambiar hora</string>
+    <string name="delete">Eliminar</string>
+    <string name="lock">Bloquear</string>
+    <string name="back">Atrás</string>
+    <string name="unlock">Mantenga pulsado para desbloquear</string>
+    <string name="ringing_banner">La alarma está sonando</string>
+    <string name="delete_confirm">¿Eliminar la alarma de las %1$s?</string>
+    <string name="yes_delete">Eliminar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="ok">OK</string>
+    <string name="pin_hint">PIN</string>
+    <string name="unlock_title">Desbloquear</string>
+    <string name="unlock_message">Introduzca el PIN.</string>
+    <string name="pin_wrong">PIN incorrecto.</string>
+    <string name="turn_off">Apagar</string>
+    <string name="channel_alarm">Alarma</string>
+    <string name="notif_ringing">Alarma</string>
+    <string name="notif_tap">Toque para apagar</string>
+    <string name="notif_tap_open">Toque para abrir</string>
+    <string name="widget_today">Hoy</string>
+    <string name="widget_tomorrow">Mañana</string>
+    <string name="widget_none">Sin alarma</string>
+    <string name="widget_next">Próxima alarma %1$s, %2$s</string>
+    <plurals name="widget_more">
+        <item quantity="one">+%d alarma más – toque para ver todas</item>
+        <item quantity="many">+%d alarmas más – toque para ver todas</item>
+        <item quantity="other">+%d alarmas más – toque para ver todas</item>
+    </plurals>
+</resources>

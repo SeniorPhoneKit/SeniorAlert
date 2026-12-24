@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what the senior sees. The helper's texts are left out on purpose and appear in English. -->
+<resources>
+    <string name="app_name">Réveil</string>
+    <string name="title_alarms">Réveils</string>
+    <string name="no_alarms">Aucun réveil pour le moment.</string>
+    <string name="state_on">OUI</string>
+    <string name="state_off">NON</string>
+    <string name="add_alarm">Ajouter un réveil</string>
+    <string name="alarms_full">L\'application ne peut pas contenir plus de réveils (maximum %1$d). Pour en ajouter un, supprimez un réveil dont vous n\'avez plus besoin.</string>
+    <string name="change_time">Changer l\'heure</string>
+    <string name="delete">Supprimer</string>
+    <string name="lock">Verrouiller</string>
+    <string name="back">Retour</string>
+    <string name="unlock">Appuyez longuement pour déverrouiller</string>
+    <string name="ringing_banner">Le réveil sonne</string>
+    <string name="delete_confirm">Supprimer le réveil de %1$s ?</string>
+    <string name="yes_delete">Supprimer</string>
+    <string name="cancel">Annuler</string>
+    <string name="ok">OK</string>
+    <string name="pin_hint">Code PIN</string>
+    <string name="unlock_title">Déverrouiller</string>
+    <string name="unlock_message">Saisissez le code PIN.</string>
+    <string name="pin_wrong">Code PIN incorrect.</string>
+    <string name="turn_off">Arrêter</string>
+    <string name="channel_alarm">Réveil</string>
+    <string name="notif_ringing">Réveil</string>
+    <string name="notif_tap">Touchez pour arrêter</string>
+    <string name="notif_tap_open">Touchez pour ouvrir</string>
+    <string name="widget_today">Aujourd\'hui</string>
+    <string name="widget_tomorrow">Demain</string>
+    <string name="widget_none">Aucun réveil</string>
+    <string name="widget_next">Prochain réveil %1$s, %2$s</string>
+    <plurals name="widget_more">
+        <item quantity="one">+%d autre réveil – touchez pour tout voir</item>
+        <item quantity="many">+%d autres réveils – touchez pour tout voir</item>
+        <item quantity="other">+%d autres réveils – touchez pour tout voir</item>
+    </plurals>
+</resources>
