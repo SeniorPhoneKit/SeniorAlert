@@ -73,8 +73,8 @@ SH am start -W -n "$PKG/.MainActivity" >/dev/null; sleep 2
 SH dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | grep -q "$PKG/.*MainActivity" \
   && pass "MainActivity resumed" || fail "MainActivity not resumed"
 
-# alarm for next minute (skip to +2 if <20s left in this one)
-sec=$((10#$(SH date +%S))); add=60; [ "$sec" -ge 40 ] && add=120
+# alarm for next minute (skip to +2 if <45s left in this one: slow machines need that to set it)
+sec=$((10#$(SH date +%S))); add=60; [ "$sec" -ge 15 ] && add=120
 target=$(SH date -d "@$(( $(SH date +%s) + add ))" +%H:%M)
 h=$((10#${target%%:*})); m=$((10#${target##*:}))
 echo "  alarm target $target (device now $(SH date +%H:%M:%S))"
@@ -82,14 +82,15 @@ tap_text "Add alarm" || fail "Add alarm not found"
 sleep 1
 dump_ui; find_node resource-id android:id/input_hour >/dev/null || { tap_key resource-id android:id/toggle_mode; sleep 1; }
 for f in "input_hour $h" "input_minute $m"; do
-  set -- $f; dump_ui
-  xy=$(find_node resource-id android:id/$1) || fail "no $1 field"
+  set -- $f; xy=
+  for _ in 1 2 3 4; do dump_ui; xy=$(find_node resource-id android:id/$1) && break; sleep 1; done
+  [ -n "$xy" ] || fail "no $1 field"
   SH input tap $xy >/dev/null; sleep 0.4
   SH input keyevent KEYCODE_MOVE_END >/dev/null
   for _ in 1 2 3; do SH input keyevent KEYCODE_DEL >/dev/null; done
   SH input text "$2" >/dev/null
 done
-tap_key resource-id android:id/button1 || fail "time picker OK not found"
+tap_text "OK" || fail "time picker OK not found" # our own dialog's button
 sleep 1
 SH dumpsys alarm | grep -A3 "$PKG" | grep -q . && pass "alarm registered" || fail "alarm not in dumpsys alarm"
 
