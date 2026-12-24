@@ -35,8 +35,8 @@ val releaseStoreFile = keystoreProperties.getProperty("storeFile")
     ?.let { rootProject.file(it) }?.takeIf { it.isFile }
 
 // One place for the version, so the APK name below can never disagree with it.
-val appVersionName = "0.1.5"
-val appVersionCode = 8
+val appVersionName = "0.1.6"
+val appVersionCode = 9
 
 // APKs come out as SeniorAlert-<version>-<buildtype>.apk, ready to attach to a
 // GitHub release. An unsigned release build ends in "-unsigned.apk", which is
