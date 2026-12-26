@@ -101,6 +101,15 @@ sleep 3
 tap_text "Turn off" || fail "Turn off not found"
 wait_service down 5 || { SH dumpsys activity services "$PKG" | head -n 4; fail "RingService still running after one Turn off tap"; }
 pass "RingService stopped after one Turn off tap"
+# "Alarm stopped" covers the screen for 5 s, swallows taps, then closes by itself.
+SH dumpsys activity activities | grep topResumedActivity | grep -q RingActivity \
+  && pass "'Alarm stopped' covers the screen" || fail "ring screen closed at once"
+SH input tap 540 1200 >/dev/null; SH input keyevent KEYCODE_BACK >/dev/null
+SH dumpsys activity activities | grep topResumedActivity | grep -q RingActivity \
+  && pass "a tap and Back do nothing" || fail "'Alarm stopped' let a touch through"
+sleep 6
+SH dumpsys activity activities | grep topResumedActivity | grep -q RingActivity \
+  && fail "'Alarm stopped' did not close" || pass "'Alarm stopped' closed by itself"
 # One-shot: the alarm's switch must now have its OFF half selected.
 sleep 2; dump_ui
 grep -q 'content-desc="OFF"[^>]*selected="true"' "$XML" && pass "alarm switched itself OFF" || fail "alarm not OFF after ringing"

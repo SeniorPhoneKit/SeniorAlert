@@ -40,6 +40,7 @@
 
     <!-- Ringing -->
     <string name="turn_off">Turn off</string>
+    <string name="alarm_stopped">Alarm stopped</string>
     <string name="channel_alarm">Alarm</string>
     <string name="notif_ringing">Alarm</string>
     <string name="notif_tap">Tap to turn off</string>

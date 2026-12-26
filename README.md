@@ -16,6 +16,8 @@ English and German. The app follows the phone's language.
 - **Several alarms.** Each one is just a time and a big OFF | ON switch.
 - **Rings once.** An alarm that is ON rings once, at its next time, then
   switches itself OFF. To make it ring again, switch it ON again.
+- **Says when it is off.** After turning off, the screen shows **Alarm stopped**
+  for 5 seconds and ignores touches, so an extra tap does nothing by accident.
 - **Lock with a PIN.** When locked, alarms can only be switched ON and OFF.
   Adding, changing or deleting needs the PIN.
   With the SeniorLauncher home screen installed, there is one lock for the
@@ -193,6 +195,9 @@ Deutsch und Englisch. Die App folgt der Sprache des Telefons.
 - **Klingelt einmal.** Ein eingeschalteter Wecker klingelt einmal zur nächsten
   passenden Uhrzeit und schaltet sich dann selbst AUS. Damit er wieder
   klingelt, schaltet man ihn wieder AN.
+- **Sagt, wenn er aus ist.** Nach dem Ausschalten steht 5 Sekunden lang
+  **Wecker gestoppt** da, und Berührungen bewirken nichts. So löst ein Tipp zu
+  viel nichts aus.
 - **Sperre mit PIN.** Gesperrt kann man Wecker nur AN- und AUSschalten.
   Hinzufügen, Ändern und Löschen brauchen die PIN.
   Ist die Startseite SeniorLauncher installiert, gibt es stattdessen eine Sperre
