@@ -38,10 +38,10 @@ internet, no ads.
 ## What you see
 
 <p>
-  <img src="docs/screenshots/main-locked.png" width="24%" alt="Main screen, locked: alarm times, each with a big OFF | ON switch">
-  <img src="docs/screenshots/main-unlocked.png" width="24%" alt="Main screen, unlocked: each alarm also has Change time and Delete">
-  <img src="docs/screenshots/ringing.png" width="24%" alt="Ringing over the lock screen: one huge red Turn off button and the time">
-  <img src="docs/screenshots/alarm-stopped.png" width="24%" alt="After Turn off: a green screen with a check mark says Alarm stopped for 5 seconds">
+  <img src="docs/pictures/main-locked.png" width="24%" alt="Main screen, locked: alarm times, each with a big OFF | ON switch">
+  <img src="docs/pictures/main-unlocked.png" width="24%" alt="Main screen, unlocked: each alarm also has Change time and Delete">
+  <img src="docs/pictures/ringing.png" width="24%" alt="Ringing over the lock screen: one huge red Turn off button and the time">
+  <img src="docs/pictures/alarm-stopped.png" width="24%" alt="After Turn off: a green screen with a check mark says Alarm stopped for 5 seconds">
 </p>
 
 **Main screen.** A list of alarm times. Under each time is a big switch with
