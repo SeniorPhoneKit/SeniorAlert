@@ -25,7 +25,8 @@ English and German. The app follows the phone's language.
   home screen's PIN unlocks them, here or on the home screen.
 - **Follows the home screen's touch setting.** If the helper has set
   SeniorLauncher (Settings → Touch) to ignore sliding or very short touches,
-  the alarm list ignores them too. Turning a ringing alarm off always takes just
+  the alarm list ignores them too, and with **Vibrate on touch** it vibrates for
+  every press. Turning a ringing alarm off always takes just
   a normal tap.
 - **One button to stop.** No snooze, no swiping, no small buttons. Touches in
   the first moment (0.7 seconds) do nothing, so picking the phone up does not
@@ -208,7 +209,7 @@ Deutsch und Englisch. Die App folgt der Sprache des Telefons.
 - **Richtet sich nach der Einstellung „Berühren“ der Startseite.** Ist
   SeniorLauncher (Einstellungen → Berühren) so eingestellt, dass streifende
   oder sehr kurze Berührungen nichts bewirken, gilt das auch in der
-  Weckerliste. Einen klingelnden Wecker schaltet immer ein normales Tippen aus.
+  Weckerliste, ebenso **Bei Berührung vibrieren**. Einen klingelnden Wecker schaltet immer ein normales Tippen aus.
 - **Ein Knopf zum Ausschalten.** Kein Schlummern, kein Wischen, keine kleinen
   Knöpfe. Berührungen im ersten Moment (0,7 Sekunden) bewirken nichts, damit
   man den Wecker nicht versehentlich ausschaltet, wenn man das Telefon in die
